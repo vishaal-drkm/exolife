@@ -1,0 +1,31 @@
+[project]
+name = "exolife"
+version = "0.1.0"
+description = "Explore exoplanets, hunt for new ones in TESS data, and rank worlds that could host life."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.10",
+    "numpy>=2.0",
+    "pandas>=2.2",
+]
+
+[project.optional-dependencies]
+hunt = ["lightkurve>=2.5"]
+
+[project.scripts]
+exolife = "exolife.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[build-system]
+requires = ["uv_build>=0.9,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

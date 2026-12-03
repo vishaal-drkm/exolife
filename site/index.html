@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ExoLife — searching for life among the stars</title>
+  <meta name="description" content="Explore every known exoplanet, see which could hold liquid water, and which ones JWST could check for an atmosphere.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="viz-root">
+  <header class="page">
+    <div>
+      <h1>ExoLife</h1>
+      <p class="lede">Every confirmed planet beyond our Solar System, and which ones could have liquid water.</p>
+    </div>
+    <button id="theme" class="ghost" type="button" aria-label="Toggle light and dark theme">Theme</button>
+  </header>
+
+  <section class="tiles" aria-label="Key numbers">
+    <div class="tile hero"><span class="label">Confirmed exoplanets</span><span class="value" id="t-count">–</span></div>
+    <div class="tile"><span class="label">Rocky-ish and in a habitable zone</span><span class="value" id="t-hab">–</span></div>
+    <div class="tile"><span class="label">Nearest of those</span><span class="value" id="t-near">–</span><span class="sub" id="t-near-sub"></span></div>
+    <div class="tile"><span class="label">Of those, JWST can test for air</span><span class="value" id="t-jwst">–</span></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2>Where could water be liquid?</h2>
+        <p class="muted">Each dot is a planet: how much starlight it gets versus how hot its star is. The shaded band is the
+          <strong>habitable zone</strong>, where a rocky planet with an Earth-like atmosphere could keep oceans.
+          Hover a dot for details; click to open its profile.</p>
+      </div>
+      <div class="segmented" role="group" aria-label="Chart zoom">
+        <button type="button" data-zoom="hz" class="on">Habitable zone</button>
+        <button type="button" data-zoom="all">All planets</button>
+      </div>
+    </div>
+    <div class="legend" id="hz-legend"></div>
+    <div class="chart" id="hz-chart"></div>
+  </section>
+
+  <section class="card" id="profile-card" hidden>
+    <div id="profile"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2>Best places to look for life</h2>
+        <p class="muted">Rocky or nearly rocky planets (up to 2.5× Earth's radius) inside a habitable zone. Click a column to sort,
+          a row to open its profile, or search any planet or star.</p>
+      </div>
+      <input id="search" type="search" placeholder="Search e.g. TRAPPIST-1, Kepler-22 b" aria-label="Search planets">
+    </div>
+    <div class="table-wrap"><table id="table"></table></div>
+  </section>
+
+  <section class="card">
+    <h2>How we find them</h2>
+    <p class="muted">Planets discovered each year. Before 2009 most were found by the wobble they cause in their star
+      (<strong>radial velocity</strong>). The Kepler and TESS space telescopes then found thousands more by catching the dip
+      in starlight as a planet passes in front (<strong>transit</strong>).</p>
+    <div class="legend" id="disc-legend"></div>
+    <div class="chart" id="disc-chart"></div>
+    <details><summary>Show as table</summary><div class="table-wrap"><table id="disc-table"></table></div></details>
+  </section>
+
+  <section class="card learn">
+    <h2>Go deeper</h2>
+    <div class="grid3">
+      <a href="https://github.com/vishaal-drkm/exolife/blob/main/docs/01-finding-planets.md"><strong>How planets are found</strong><span>Transits, wobbles, and why most signals are fakes.</span></a>
+      <a href="https://github.com/vishaal-drkm/exolife/blob/main/docs/02-habitable-zones.md"><strong>What makes a world habitable</strong><span>The habitable zone, the radius gap and red-dwarf trouble.</span></a>
+      <a href="https://github.com/vishaal-drkm/exolife/blob/main/docs/03-searching-for-life.md"><strong>Searching for life</strong><span>Biosignatures, JWST and the Habitable Worlds Observatory.</span></a>
+    </div>
+    <p>Hunt for planets yourself in real TESS data:</p>
+    <pre><code>git clone https://github.com/vishaal-drkm/exolife && cd exolife
+uv sync --extra hunt
+uv run exolife hunt "TOI-270" --plot toi270.png</code></pre>
+  </section>
+
+  <footer>
+    <p class="muted">Data: <a href="https://exoplanetarchive.ipac.caltech.edu/">NASA Exoplanet Archive</a>, refreshed weekly.
+      <span id="generated"></span> · Habitable zones from Kopparapu et al. 2014 · Open source on
+      <a href="https://github.com/vishaal-drkm/exolife">GitHub</a>.</p>
+  </footer>
+</div>
+<div id="tooltip" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
